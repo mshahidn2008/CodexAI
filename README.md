@@ -7,6 +7,21 @@ npm install
 npx playwright install
 ```
 
+The login, cart, and Samsung form tests require credentials for the practice
+site. Set them in the same PowerShell session that runs the tests:
+
+```powershell
+$env:LOGIN_USERNAME = Read-Host 'Login username'
+$env:LOGIN_PASSWORD = [System.Net.NetworkCredential]::new('', (Read-Host 'Login password' -AsSecureString)).Password
+```
+
+These variables apply only to the current process and its children; set them
+again in a new terminal or configure them securely in your environment. Do not
+commit credentials. In GitHub Actions, configure `LOGIN_USERNAME` and
+`LOGIN_PASSWORD` as repository secrets (secrets are not available to workflows
+triggered by pull requests from forks). In Jenkins, configure credentials with
+those IDs as secret text.
+
 ## Run tests
 
 ```powershell
